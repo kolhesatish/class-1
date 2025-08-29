@@ -185,7 +185,6 @@ async def get_letters():
         letters_data.append(letter_data)
     
     return letters_data
-    return letters_data
 
 @api_router.get("/numbers")
 async def get_numbers():
