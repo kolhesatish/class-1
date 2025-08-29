@@ -174,15 +174,17 @@ async def get_letters():
             "phoneme": "æ" if i == 0 else chr(97+i),
             "word": word,
             "image_base64": f"data:image/svg+xml;base64,{base64.b64encode(svg_content.encode()).decode()}",
-            "audio_text": f"The letter {chr(65+i)} is for {['Apple', 'Ball', 'Cat', 'Dog', 'Elephant', 'Fish', 'Goat', 'Hat', 'Ice', 'Jug', 'Kite', 'Lion', 'Mango', 'Net', 'Orange', 'Pen', 'Queen', 'Rat', 'Sun', 'Tree', 'Umbrella', 'Van', 'Water', 'Xray', 'Yak', 'Zebra'][i]}",
+            "audio_text": f"The letter {letter} is for {word}",
             "marathi": {
                 "letter": ["अ", "ब", "क", "द", "ई", "फ", "ग", "ह", "इ", "ज", "क", "ल", "म", "न", "ओ", "प", "क", "र", "स", "त", "उ", "व", "व", "ए", "य", "झ"][i],
                 "word": ["अननस", "बॉल", "मांजर", "कुत्रा", "हत्ती", "मासा", "शेळी", "टोपी", "बर्फ", "जग", "पतंग", "सिंह", "आंबा", "जाळी", "संत्रा", "पेन", "राणी", "उंदीर", "सूर्य", "वृक्ष", "छत्री", "वाहन", "पाणी", "एक्स-रे", "याक", "झेब्रा"][i],
                 "audio_text": f"अक्षर {['अ', 'ब', 'क', 'द', 'ई', 'फ', 'ग', 'ह', 'इ', 'ज', 'क', 'ल', 'म', 'न', 'ओ', 'प', 'क', 'र', 'स', 'त', 'उ', 'व', 'व', 'ए', 'य', 'झ'][i]} म्हणजे {['अननस', 'बॉल', 'मांजर', 'कुत्रा', 'हत्ती', 'मासा', 'शेळी', 'टोपी', 'बर्फ', 'जग', 'पतंग', 'सिंह', 'आंबा', 'जाळी', 'संत्रा', 'पेन', 'राणी', 'उंदीर', 'सूर्य', 'वृक्ष', 'छत्री', 'वाहन', 'पाणी', 'एक्स-रे', 'याक', 'झेब्रा'][i]}"
             }
         }
-        for i in range(26)
-    ]
+        
+        letters_data.append(letter_data)
+    
+    return letters_data
     return letters_data
 
 @api_router.get("/numbers")
