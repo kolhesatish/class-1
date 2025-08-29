@@ -314,6 +314,12 @@ async def get_quizzes():
 @api_router.get("/books")
 async def get_books():
     """Get sample books with read-aloud feature"""
+    
+    # Create SVG content without f-string nesting
+    cat_page1_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200"><rect width="300" height="200" fill="#e6f3ff" rx="10"/><circle cx="150" cy="80" r="40" fill="#ffa500"/><circle cx="135" cy="70" r="5" fill="#333"/><circle cx="165" cy="70" r="5" fill="#333"/><path d="M 140 85 Q 150 95 160 85" stroke="#333" stroke-width="2" fill="none"/><text x="150" y="160" font-family="Arial" font-size="16" text-anchor="middle" fill="#666">Happy Cat</text></svg>'
+    
+    cat_page2_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200"><rect width="300" height="200" fill="#fffacd" rx="10"/><circle cx="250" cy="50" r="30" fill="#ffd700"/><circle cx="150" cy="120" r="30" fill="#ffa500"/><text x="150" y="180" font-family="Arial" font-size="14" text-anchor="middle" fill="#666">Playing in Sun</text></svg>'
+    
     books = [
         {
             "id": "book_1",
@@ -321,12 +327,12 @@ async def get_books():
             "pages": [
                 {
                     "text": "Once there was a happy cat.",
-                    "image_base64": f"data:image/svg+xml;base64,{base64.b64encode('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"200\" viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#e6f3ff\" rx=\"10\"/><circle cx=\"150\" cy=\"80\" r=\"40\" fill=\"#ffa500\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#333\"/><circle cx=\"165\" cy=\"70\" r=\"5\" fill=\"#333\"/><path d=\"M 140 85 Q 150 95 160 85\" stroke=\"#333\" stroke-width=\"2\" fill=\"none\"/><text x=\"150\" y=\"160\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"#666\">Happy Cat</text></svg>'.encode()).decode()}",
+                    "image_base64": f"data:image/svg+xml;base64,{base64.b64encode(cat_page1_svg.encode()).decode()}",
                     "audio_text": "Once there was a happy cat."
                 },
                 {
                     "text": "The cat loved to play in the sun.",
-                    "image_base64": f"data:image/svg+xml;base64,{base64.b64encode('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"200\" viewBox=\"0 0 300 200\"><rect width=\"300\" height=\"200\" fill=\"#fffacd\" rx=\"10\"/><circle cx=\"250\" cy=\"50\" r=\"30\" fill=\"#ffd700\"/><circle cx=\"150\" cy=\"120\" r=\"30\" fill=\"#ffa500\"/><text x=\"150\" y=\"180\" font-family=\"Arial\" font-size=\"14\" text-anchor=\"middle\" fill=\"#666\">Playing in Sun</text></svg>'.encode()).decode()}",
+                    "image_base64": f"data:image/svg+xml;base64,{base64.b64encode(cat_page2_svg.encode()).decode()}",
                     "audio_text": "The cat loved to play in the sun."
                 }
             ],
