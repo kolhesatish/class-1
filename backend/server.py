@@ -372,6 +372,10 @@ async def get_progress(child_id: str):
     """Get child's learning progress"""
     try:
         progress_records = await db.progress.find({"child_id": child_id}).to_list(1000)
+        # Convert ObjectId to string for JSON serialization
+        for record in progress_records:
+            if "_id" in record:
+                record["_id"] = str(record["_id"])
         return progress_records
     except Exception as e:
         logger.error(f"Error getting progress: {e}")
