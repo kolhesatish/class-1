@@ -155,13 +155,25 @@ async def chat_with_ai(request: ChatRequest):
 @api_router.get("/letters")
 async def get_letters():
     """Get all letter cards with English and Marathi content"""
-    letters_data = [
-        {
-            "id": f"letter_{chr(65+i).lower()}",
-            "letter": chr(65+i),
+    
+    # Letter words for each position
+    words = ["Apple", "Ball", "Cat", "Dog", "Elephant", "Fish", "Goat", "Hat", "Ice", "Jug", "Kite", "Lion", "Mango", "Net", "Orange", "Pen", "Queen", "Rat", "Sun", "Tree", "Umbrella", "Van", "Water", "Xray", "Yak", "Zebra"]
+    
+    letters_data = []
+    
+    for i in range(26):
+        letter = chr(65+i)
+        word = words[i]
+        
+        # Create SVG content without f-string nesting
+        svg_content = f'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f0f8ff" rx="10"/><text x="100" y="80" font-family="Arial" font-size="60" font-weight="bold" text-anchor="middle" fill="#2c5aa0">{letter}</text><text x="100" y="140" font-family="Arial" font-size="24" text-anchor="middle" fill="#666">{word}</text></svg>'
+        
+        letter_data = {
+            "id": f"letter_{letter.lower()}",
+            "letter": letter,
             "phoneme": "æ" if i == 0 else chr(97+i),
-            "word": ["Apple", "Ball", "Cat", "Dog", "Elephant", "Fish", "Goat", "Hat", "Ice", "Jug", "Kite", "Lion", "Mango", "Net", "Orange", "Pen", "Queen", "Rat", "Sun", "Tree", "Umbrella", "Van", "Water", "Xray", "Yak", "Zebra"][i],
-            "image_base64": f"data:image/svg+xml;base64,{base64.b64encode(f'<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"200\" viewBox=\"0 0 200 200\"><rect width=\"200\" height=\"200\" fill=\"#f0f8ff\" rx=\"10\"/><text x=\"100\" y=\"80\" font-family=\"Arial\" font-size=\"60\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2c5aa0\">{chr(65+i)}</text><text x=\"100\" y=\"140\" font-family=\"Arial\" font-size=\"24\" text-anchor=\"middle\" fill=\"#666\">{["Apple", "Ball", "Cat", "Dog", "Elephant", "Fish", "Goat", "Hat", "Ice", "Jug", "Kite", "Lion", "Mango", "Net", "Orange", "Pen", "Queen", "Rat", "Sun", "Tree", "Umbrella", "Van", "Water", "Xray", "Yak", "Zebra"][i]}</text></svg>'.encode()).decode()}",
+            "word": word,
+            "image_base64": f"data:image/svg+xml;base64,{base64.b64encode(svg_content.encode()).decode()}",
             "audio_text": f"The letter {chr(65+i)} is for {['Apple', 'Ball', 'Cat', 'Dog', 'Elephant', 'Fish', 'Goat', 'Hat', 'Ice', 'Jug', 'Kite', 'Lion', 'Mango', 'Net', 'Orange', 'Pen', 'Queen', 'Rat', 'Sun', 'Tree', 'Umbrella', 'Van', 'Water', 'Xray', 'Yak', 'Zebra'][i]}",
             "marathi": {
                 "letter": ["अ", "ब", "क", "द", "ई", "फ", "ग", "ह", "इ", "ज", "क", "ल", "म", "न", "ओ", "प", "क", "र", "स", "त", "उ", "व", "व", "ए", "य", "झ"][i],
