@@ -189,20 +189,35 @@ async def get_letters():
 @api_router.get("/numbers")
 async def get_numbers():
     """Get numbers 1-20 with counting objects"""
-    numbers_data = [
-        {
-            "id": f"number_{i+1}",
-            "number": i+1,
-            "word": ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"][i],
-            "image_base64": f"data:image/svg+xml;base64,{base64.b64encode(f'<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"200\" viewBox=\"0 0 200 200\"><rect width=\"200\" height=\"200\" fill=\"#fff8dc\" rx=\"10\"/><text x=\"100\" y=\"80\" font-family=\"Arial\" font-size=\"60\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ff6b35\">{i+1}</text><text x=\"100\" y=\"120\" font-family=\"Arial\" font-size=\"20\" text-anchor=\"middle\" fill=\"#666\">{["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"][i]}</text></svg>'.encode()).decode()}",
-            "audio_text": f"Number {i+1} is {['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'][i]}",
+    
+    # Number words for each position
+    words = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"]
+    marathi_words = ["एक", "दोन", "तीन", "चार", "पाच", "सहा", "सात", "आठ", "नऊ", "दहा", "अकरा", "बारा", "तेरा", "चौदा", "पंधरा", "सोळा", "सतरा", "अठरा", "एकोणीस", "वीस"]
+    
+    numbers_data = []
+    
+    for i in range(20):
+        number = i + 1
+        word = words[i]
+        marathi_word = marathi_words[i]
+        
+        # Create SVG content without f-string nesting
+        svg_content = f'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff8dc" rx="10"/><text x="100" y="80" font-family="Arial" font-size="60" font-weight="bold" text-anchor="middle" fill="#ff6b35">{number}</text><text x="100" y="120" font-family="Arial" font-size="20" text-anchor="middle" fill="#666">{word}</text></svg>'
+        
+        number_data = {
+            "id": f"number_{number}",
+            "number": number,
+            "word": word,
+            "image_base64": f"data:image/svg+xml;base64,{base64.b64encode(svg_content.encode()).decode()}",
+            "audio_text": f"Number {number} is {word}",
             "marathi": {
-                "word": ["एक", "दोन", "तीन", "चार", "पाच", "सहा", "सात", "आठ", "नऊ", "दहा", "अकरा", "बारा", "तेरा", "चौदा", "पंधरा", "सोळा", "सतरा", "अठरा", "एकोणीस", "वीस"][i],
-                "audio_text": f"संख्या {i+1} म्हणजे {['एक', 'दोन', 'तीन', 'चार', 'पाच', 'सहा', 'सात', 'आठ', 'नऊ', 'दहा', 'अकरा', 'बारा', 'तेरा', 'चौदा', 'पंधरा', 'सोळा', 'सतरा', 'अठरा', 'एकोणीस', 'वीस'][i]}"
+                "word": marathi_word,
+                "audio_text": f"संख्या {number} म्हणजे {marathi_word}"
             }
         }
-        for i in range(20)
-    ]
+        
+        numbers_data.append(number_data)
+    
     return numbers_data
 
 @api_router.get("/shapes")
