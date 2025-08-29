@@ -223,11 +223,19 @@ async def get_numbers():
 @api_router.get("/shapes")
 async def get_shapes():
     """Get basic shapes with visual recognition"""
+    
+    # Create SVG content without f-string nesting
+    circle_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f0f8ff" rx="10"/><circle cx="100" cy="100" r="60" fill="#ff69b4" stroke="#333" stroke-width="3"/><text x="100" y="180" font-family="Arial" font-size="18" text-anchor="middle" fill="#666">Circle</text></svg>'
+    
+    square_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f0f8ff" rx="10"/><rect x="50" y="50" width="100" height="100" fill="#32cd32" stroke="#333" stroke-width="3"/><text x="100" y="180" font-family="Arial" font-size="18" text-anchor="middle" fill="#666">Square</text></svg>'
+    
+    triangle_svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="#f0f8ff" rx="10"/><polygon points="100,40 50,160 150,160" fill="#ffa500" stroke="#333" stroke-width="3"/><text x="100" y="180" font-family="Arial" font-size="18" text-anchor="middle" fill="#666">Triangle</text></svg>'
+    
     shapes_data = [
         {
             "id": "shape_circle",
             "name": "Circle",
-            "image_base64": f"data:image/svg+xml;base64,{base64.b64encode('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"200\" viewBox=\"0 0 200 200\"><rect width=\"200\" height=\"200\" fill=\"#f0f8ff\" rx=\"10\"/><circle cx=\"100\" cy=\"100\" r=\"60\" fill=\"#ff69b4\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"100\" y=\"180\" font-family=\"Arial\" font-size=\"18\" text-anchor=\"middle\" fill=\"#666\">Circle</text></svg>'.encode()).decode()}",
+            "image_base64": f"data:image/svg+xml;base64,{base64.b64encode(circle_svg.encode()).decode()}",
             "audio_text": "This is a Circle. It is round like a ball.",
             "marathi": {
                 "name": "वर्तुळ",
@@ -237,7 +245,7 @@ async def get_shapes():
         {
             "id": "shape_square",
             "name": "Square",
-            "image_base64": f"data:image/svg+xml;base64,{base64.b64encode('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"200\" viewBox=\"0 0 200 200\"><rect width=\"200\" height=\"200\" fill=\"#f0f8ff\" rx=\"10\"/><rect x=\"50\" y=\"50\" width=\"100\" height=\"100\" fill=\"#32cd32\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"100\" y=\"180\" font-family=\"Arial\" font-size=\"18\" text-anchor=\"middle\" fill=\"#666\">Square</text></svg>'.encode()).decode()}",
+            "image_base64": f"data:image/svg+xml;base64,{base64.b64encode(square_svg.encode()).decode()}",
             "audio_text": "This is a Square. It has four equal sides.",
             "marathi": {
                 "name": "चौरस",
@@ -247,7 +255,7 @@ async def get_shapes():
         {
             "id": "shape_triangle",
             "name": "Triangle",
-            "image_base64": f"data:image/svg+xml;base64,{base64.b64encode('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"200\" viewBox=\"0 0 200 200\"><rect width=\"200\" height=\"200\" fill=\"#f0f8ff\" rx=\"10\"/><polygon points=\"100,40 50,160 150,160\" fill=\"#ffa500\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"100\" y=\"180\" font-family=\"Arial\" font-size=\"18\" text-anchor=\"middle\" fill=\"#666\">Triangle</text></svg>'.encode()).decode()}",
+            "image_base64": f"data:image/svg+xml;base64,{base64.b64encode(triangle_svg.encode()).decode()}",
             "audio_text": "This is a Triangle. It has three sides.",
             "marathi": {
                 "name": "त्रिकोण",
