@@ -159,6 +159,10 @@ async def get_letters():
     # Letter words for each position
     words = ["Apple", "Ball", "Cat", "Dog", "Elephant", "Fish", "Goat", "Hat", "Ice", "Jug", "Kite", "Lion", "Mango", "Net", "Orange", "Pen", "Queen", "Rat", "Sun", "Tree", "Umbrella", "Van", "Water", "Xray", "Yak", "Zebra"]
     
+    # Marathi letters and words
+    marathi_letters = ["अ", "ब", "क", "द", "ई", "फ", "ग", "ह", "इ", "ज", "क", "ल", "म", "न", "ओ", "प", "क", "र", "स", "त", "उ", "व", "व", "ए", "य", "झ"]
+    marathi_words = ["अननस", "बॉल", "मांजर", "कुत्रा", "हत्ती", "मासा", "शेळी", "टोपी", "बर्फ", "जग", "पतंग", "सिंह", "आंबा", "जाळी", "संत्रा", "पेन", "राणी", "उंदीर", "सूर्य", "वृक्ष", "छत्री", "वाहन", "पाणी", "एक्स-रे", "याक", "झेब्रा"]
+    
     letters_data = []
     
     for i in range(26):
